@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA BUSINESS — Your Vision. Our Expertise. Real Results.</title>
+  <meta name="description" content="NEXORA BUSINESS builds digital experiences that grow your business. Web development, UI/UX design, branding, digital marketing, SEO, e-commerce, and IT consulting." />
+  <meta property="og:title" content="NEXORA BUSINESS — Digital Experiences & Corporate Services" />
+  <meta property="og:description" content="Your Vision. Our Expertise. Real Results. Explore our full suite of digital services, transparent sample pricing, and online consultation booking." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nx: {
+              bg: 'var(--bg-primary)',
+              surface: 'var(--bg-secondary)',
+              card: 'var(--bg-card)',
+              accent: '#4F7CFF',
+              teal: '#19C5B5',
+              text: 'var(--text-main)',
+              muted: 'var(--text-muted)',
+              border: 'var(--border-color)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-main: #0B1220;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --nav-glass: rgba(248, 250, 252, 0.88);
+      --hero-glow: radial-gradient(circle at 80% 20%, rgba(79, 124, 255, 0.12), transparent 55%),
+                   radial-gradient(circle at 15% 80%, rgba(25, 197, 181, 0.1), transparent 50%);
+    }
+
+    html.dark {
+      --bg-primary: #0B1220;
+      --bg-secondary: #111C2E;
+      --bg-card: #111C2E;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #263449;
+      --nav-glass: rgba(11, 18, 32, 0.86);
+      --hero-glow: radial-gradient(circle at 82% 18%, rgba(79, 124, 255, 0.18), transparent 55%),
+                   radial-gradient(circle at 12% 82%, rgba(25, 197, 181, 0.14), transparent 50%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .nx-navbar {
+      background: var(--nav-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nx-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .nx-card:hover {
+      border-color: #4F7CFF;
+      box-shadow: 0 20px 40px -15px rgba(11, 18, 32, 0.35), 0 0 0 1px rgba(79, 124, 255, 0.2);
+    }
+
+    .hero-backdrop {
+      background-image: var(--hero-glow);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(115deg, #4F7CFF 0%, #19C5B5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .app-view {
+      display: none;
+    }
+    .app-view.active {
+      display: block;
+      animation: viewFadeIn 0.3s ease forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-view.active {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4F7CFF;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       STICKY RESPONSIVE HEADER NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 nx-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+
+      <!-- Custom Geometric SVG Logo -->
+      <a href="#home" data-route="home" class="route-link flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F7CFF] to-[#19C5B5] p-[1.5px] shadow-lg shadow-[#4F7CFF]/20">
+          <div class="w-full h-full rounded-[10.5px] bg-[#0B1220] flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6L12 14L20 6V18" stroke="#4F7CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 18L12 10L20 18" stroke="#19C5B5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight block leading-none">NEXORA</span>
+          <span class="font-mono text-[10px] tracking-[0.22em] text-[#19C5B5] uppercase block mt-0.5">BUSINESS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-1">
+        <button type="button" data-route="home" class="nav-item active px-3.5 py-2 rounded-xl text-sm font-semibold text-[#4F7CFF] bg-[#4F7CFF]/10 transition-colors">Home</button>
+        <button type="button" data-route="about" class="nav-item px-3.5 py-2 rounded-xl text-sm font-medium text-nx-muted hover:text-nx-text transition-colors">About</button>
+        <button type="button" data-route="services" class="nav-item px-3.5 py-2 rounded-xl text-sm font-medium text-nx-muted hover:text-nx-text transition-colors">Services</button>
+        <button type="button" data-route="portfolio" class="nav-item px-3.5 py-2 rounded-xl text-sm font-medium text-nx-muted hover:text-nx-text transition-colors">Portfolio</button>
+        <button type="button" data-route="pricing" class="nav-item px-3.5 py-2 rounded-xl text-sm font-medium text-nx-muted hover:text-nx-text transition-colors">Pricing & Order</button>
+        <button type="button" data-route="contact" class="nav-item px-3.5 py-2 rounded-xl text-sm font-medium text-nx-muted hover:text-nx-text transition-colors">Contact</button>
+      </nav>
+
+      <!-- Header Right Controls: Theme Switch, Account/Login, Admin, Get Started -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle Light or Dark Theme" title="Switch Theme" class="p-2.5 rounded-xl border border-nx-border bg-nx-surface hover:border-[#4F7CFF] transition-colors">
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-[#19C5B5]"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-[#4F7CFF] hidden"></i>
+        </button>
+
+        <button type="button" data-route="account" id="header-account-btn" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#4F7CFF] text-xs font-semibold transition-colors">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#4F7CFF]"></i>
+          <span id="header-account-label">Login</span>
+        </button>
+
+        <button type="button" data-route="admin" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#19C5B5] text-xs font-mono text-nx-muted hover:text-nx-text transition-colors" title="Protected Administrator Console">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#19C5B5]"></i>
+          <span>Admin</span>
+        </button>
+
+        <button type="button" data-route="pricing" class="px-4 py-2.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-[#4F7CFF]/25 transition-all">
+          Get Started
+        </button>
+
+        <button type="button" id="mobile-nav-btn" aria-label="Open Mobile Menu" class="lg:hidden p-2.5 rounded-xl border border-nx-border bg-nx-surface">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-nav-panel" class="hidden lg:hidden border-t border-nx-border bg-nx-surface px-4 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-route="home" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl bg-[#4F7CFF]/10 text-[#4F7CFF] text-sm font-semibold">Home</button>
+        <button type="button" data-route="about" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl hover:bg-[#4F7CFF]/10 text-sm font-medium">About Us</button>
+        <button type="button" data-route="services" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl hover:bg-[#4F7CFF]/10 text-sm font-medium">Services (10)</button>
+        <button type="button" data-route="portfolio" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl hover:bg-[#4F7CFF]/10 text-sm font-medium">Portfolio</button>
+        <button type="button" data-route="pricing" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl hover:bg-[#4F7CFF]/10 text-sm font-medium">Pricing & Order</button>
+        <button type="button" data-route="contact" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl hover:bg-[#4F7CFF]/10 text-sm font-medium">Contact</button>
+        <button type="button" data-route="account" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl border border-nx-border text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="user" class="w-4 h-4 text-[#4F7CFF]"></i> Client Portal
+        </button>
+        <button type="button" data-route="admin" class="mobile-route-btn text-left px-3 py-2.5 rounded-xl border border-nx-border text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-[#19C5B5]"></i> Admin Console
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION VIEWS
+  ====================================================================== -->
+  <main>
+
+    <!-- ===================================================================
+         VIEW 1: HOMEPAGE
+    ==================================================================== -->
+    <section id="view-home" class="app-view active">
+      <!-- Hero Section -->
+      <div class="hero-backdrop border-b border-nx-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-nx-border bg-nx-surface text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#19C5B5]"></span>
+                <span>NEXORA BUSINESS — Your Vision. Our Expertise. Real Results.</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.45rem] leading-[1.12] tracking-tight">
+                We Build Digital Experiences That <span class="brand-gradient-text">Grow Your Business.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-nx-muted leading-relaxed max-w-2xl">
+                NEXORA BUSINESS partners with ambitious organizations to engineer high-converting websites, refined digital products, brand identities, and measurable growth systems.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button type="button" data-route="services" class="px-6 py-3.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white font-semibold text-sm flex items-center gap-2 shadow-xl shadow-[#4F7CFF]/25 transition-all">
+                  <span>Explore Our Services</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-route="contact" class="px-6 py-3.5 rounded-xl border border-nx-border bg-nx-surface hover:border-[#19C5B5] font-semibold text-sm flex items-center gap-2 transition-all">
+                  <span>Contact Us</span>
+                  <i data-lucide="message-square" class="w-4 h-4 text-[#19C5B5]"></i>
+                </button>
+              </div>
+
+              <!-- Trust Indicators -->
+              <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-nx-muted">
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Transparent Scope & Milestones</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Dedicated Project Specialists</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Full Code & Asset Ownership</span>
+              </div>
+            </div>
+
+            <!-- Real Corporate Workspace Photography -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden border border-nx-border bg-nx-surface shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
+                  alt="NEXORA BUSINESS digital strategy and engineering team collaborating in a modern corporate workspace"
+                  class="w-full aspect-[4/3] object-cover"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111C2E%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%234F7CFF%22 font-family=%22sans-serif%22 font-size=%2224%22 text-anchor=%22middle%22>NEXORA CORPORATE WORKSPACE</text></svg>';"
+                />
+                <div class="p-4 sm:p-5 border-t border-nx-border bg-nx-surface flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-mono text-[#19C5B5] uppercase">Enterprise Delivery Standard</div>
+                    <div class="font-display font-bold text-sm mt-0.5">Strategy • Architecture • Growth</div>
+                  </div>
+                  <button type="button" data-route="pricing" class="px-3.5 py-2 rounded-lg bg-[#19C5B5]/15 text-[#19C5B5] text-xs font-semibold hover:bg-[#19C5B5]/25 transition-colors">
+                    Book Consult
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Statistics (Clearly Badged as Sample / Demo Metrics) -->
+          <div class="mt-14 pt-10 border-t border-nx-border">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-nx-muted">Platform Overview</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono text-[10px] uppercase">
+                Sample / Demo Metrics
+              </span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#4F7CFF]">140+</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Completed Projects (Demo)</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#19C5B5]">95+</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Happy Clients (Demo)</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl">6+ Yrs</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Combined Experience (Demo)</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#4F7CFF]">10 Core</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Digital Services Offered</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Preview Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Our Capabilities</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Professional Digital Services</h2>
+          </div>
+          <button type="button" data-route="services" class="inline-flex items-center gap-2 text-sm font-semibold text-[#4F7CFF] hover:underline">
+            View All 10 Services <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="home-services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="border-y border-nx-border bg-nx-surface/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="max-w-2xl mb-12">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">Why NEXORA BUSINESS</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Built on Accountability, Craft, and Clarity</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] flex items-center justify-center mb-4">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Professional Team</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Cross-functional designers, frontend engineers, and growth strategists dedicated to measurable business outcomes.</p>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] flex items-center justify-center mb-4">
+                <i data-lucide="receipt" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Transparent Pricing</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Clear package tiers and documented scopes before work begins—zero hidden retainers or surprise fees.</p>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] flex items-center justify-center mb-4">
+                <i data-lucide="badge-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Quality Assurance</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Every deliverable undergoes responsive cross-device testing, accessibility checks, and performance optimization.</p>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] flex items-center justify-center mb-4">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Fast Communication</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Direct access to your project lead with structured weekly progress checkpoints and clear documentation.</p>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] flex items-center justify-center mb-4">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Reliable Delivery</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Milestone-driven execution schedules designed to launch your digital assets on time and ready for scale.</p>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] flex items-center justify-center mb-4">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Customer Support</h3>
+              <p class="text-sm text-nx-muted mt-2 leading-relaxed">Post-launch maintenance, technical guidance, and iterative optimization as your organization expands.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Projects Preview -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Case Studies</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-mono text-[10px]">DEMO SHOWCASE</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Featured Business Transformations</h2>
+          </div>
+          <button type="button" data-route="portfolio" class="inline-flex items-center gap-2 text-sm font-semibold text-[#4F7CFF] hover:underline">
+            Explore Full Portfolio <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="home-portfolio-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Sample Testimonials -->
+      <div class="border-y border-nx-border bg-nx-surface/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-10">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">Client Feedback</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">What Business Leaders Say</h2>
+            </div>
+            <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono text-[11px]">
+              Sample Client Testimonials (Illustrative)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="nx-card rounded-2xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-nx-muted leading-relaxed">
+                "NEXORA BUSINESS restructured our corporate web presence and streamlined our lead intake workflow. Communication was crisp at every milestone."
+              </p>
+              <div class="mt-6 pt-4 border-t border-nx-border flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm">Sample Client A</div>
+                  <div class="text-xs text-nx-muted">Operations Director, B2B Logistics</div>
+                </div>
+                <span class="font-mono text-[10px] text-[#19C5B5]">SAMPLE REVIEW</span>
+              </div>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-nx-muted leading-relaxed">
+                "Their UI/UX and e-commerce engineering team delivered a fast, mobile-first storefront that elevated how customers experience our brand."
+              </p>
+              <div class="mt-6 pt-4 border-t border-nx-border flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm">Sample Client B</div>
+                  <div class="text-xs text-nx-muted">Founder, Modern Retail Brand</div>
+                </div>
+                <span class="font-mono text-[10px] text-[#19C5B5]">SAMPLE REVIEW</span>
+              </div>
+            </div>
+
+            <div class="nx-card rounded-2xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-nx-muted leading-relaxed">
+                "From technical SEO audits to brand identity guidelines, NEXORA gave our growing consultancy a cohesive, trustworthy digital foundation."
+              </p>
+              <div class="mt-6 pt-4 border-t border-nx-border flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm">Sample Client C</div>
+                  <div class="text-xs text-nx-muted">Managing Partner, Advisory Group</div>
+                </div>
+                <span class="font-mono text-[10px] text-[#19C5B5]">SAMPLE REVIEW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Pricing Preview & FAQ Accordion -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Configurable Sample Packages</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Scalable Service Tiers</h2>
+          <p class="text-sm text-nx-muted mt-2">Select a package below to configure your service order or schedule a consultation.</p>
+        </div>
+
+        <div id="home-pricing-preview" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20"></div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div class="max-w-3xl mx-auto">
+          <h3 class="font-display font-extrabold text-2xl text-center mb-8">Frequently Asked Questions</h3>
+          <div id="home-faq-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Final CTA Banner -->
+        <div class="mt-20 rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#4F7CFF] to-[#19C5B5] text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl">Ready to Grow Your Business?</h2>
+            <p class="text-white/90 text-sm sm:text-base mt-2 max-w-xl">
+              Submit a tailored service request or book a direct consultation call with our digital strategy team today.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-route="pricing" class="px-6 py-3.5 rounded-xl bg-[#0B1220] text-white font-semibold text-sm hover:opacity-95 transition-opacity">
+              Order a Service
+            </button>
+            <button type="button" data-route="contact" class="px-6 py-3.5 rounded-xl bg-white text-[#0B1220] font-semibold text-sm hover:bg-slate-100 transition-colors">
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: SERVICES CATALOG (ALL 10 SERVICES)
+    ==================================================================== -->
+    <section id="view-services" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Complete Service Directory</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">10 Specialized Business Services</h1>
+            <p class="text-sm sm:text-base text-nx-muted mt-2 max-w-2xl">
+              Explore detailed deliverables, configurable sample starting rates, and estimated timelines. Click any service to inspect full specifications.
+            </p>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-nx-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="service-search-input" type="text" placeholder="Filter services..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-sm focus:border-[#4F7CFF] focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="all-services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: PORTFOLIO & CASE STUDIES
+    ==================================================================== -->
+    <section id="view-portfolio" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">Selected Work</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono text-[10px]">
+                Demonstration Case Studies
+              </span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Portfolio & Case Studies</h1>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="flex flex-wrap gap-2" id="portfolio-filter-bar">
+            <button type="button" data-pcat="ALL" class="pcat-btn active px-4 py-2 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">All Projects</button>
+            <button type="button" data-pcat="Web" class="pcat-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Web Development</button>
+            <button type="button" data-pcat="Branding" class="pcat-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Branding</button>
+            <button type="button" data-pcat="E-commerce" class="pcat-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">E-commerce</button>
+            <button type="button" data-pcat="Marketing" class="pcat-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Marketing & SEO</button>
+          </div>
+        </div>
+
+        <div id="portfolio-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: PRICING, SERVICE ORDER SYSTEM & ONLINE BOOKING
+    ==================================================================== -->
+    <section id="view-pricing" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <!-- Pricing Tiers Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Configurable Sample Pricing</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Packages, Orders & Booking</h1>
+            <p class="text-sm text-nx-muted mt-2">Sample pricing below is configurable for demonstration and customized per project scope.</p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium cursor-pointer">
+            <input id="toggle-editable-prices" type="checkbox" class="accent-[#4F7CFF] w-4 h-4" />
+            <span>Enable Sample Price Customizer</span>
+          </label>
+        </div>
+
+        <!-- 3-Tier Pricing Cards -->
+        <div id="pricing-tiers-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16"></div>
+
+        <!-- Split Interactive Forms: Service Order System + Online Consultation Booking -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="order-booking-section">
+
+          <!-- LEFT 7 COLS: SERVICE ORDER SYSTEM -->
+          <div class="lg:col-span-7 nx-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div>
+                <span class="font-mono text-xs uppercase text-[#4F7CFF]">Direct Service Request</span>
+                <h2 class="font-display font-extrabold text-2xl mt-0.5">Submit a Service Order</h2>
+              </div>
+              <i data-lucide="file-check-2" class="w-6 h-6 text-[#4F7CFF]"></i>
+            </div>
+
+            <form id="service-order-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="order-service-select" class="block text-xs font-semibold mb-1.5">Select Service *</label>
+                  <select id="order-service-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none"></select>
+                </div>
+                <div>
+                  <label for="order-package-select" class="block text-xs font-semibold mb-1.5">Pricing Package *</label>
+                  <select id="order-package-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none">
+                    <option value="Basic">Basic Package</option>
+                    <option value="Professional" selected>Professional Package</option>
+                    <option value="Enterprise">Enterprise Custom Package</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="order-client-name" class="block text-xs font-semibold mb-1.5">Full Name *</label>
+                  <input id="order-client-name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="order-client-email" class="block text-xs font-semibold mb-1.5">Business Email *</label>
+                  <input id="order-client-email" type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="order-client-phone" class="block text-xs font-semibold mb-1.5">Phone Number *</label>
+                  <input id="order-client-phone" type="tel" required placeholder="+1 (555) 234-5678" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="order-requirements" class="block text-xs font-semibold mb-1.5">Project Requirements & Goals *</label>
+                <textarea id="order-requirements" rows="3" required placeholder="Describe your project scope, target audience, timeline, and key deliverables..." class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none"></textarea>
+              </div>
+
+              <div>
+                <label for="order-attachment" class="block text-xs font-semibold mb-1.5">Attach Reference Brief / File (Optional)</label>
+                <input id="order-attachment" type="file" class="w-full text-xs text-nx-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#4F7CFF]/15 file:text-[#4F7CFF] hover:file:bg-[#4F7CFF]/25" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white font-semibold text-sm shadow-lg shadow-[#4F7CFF]/20 transition-all">
+                Submit Service Order
+              </button>
+            </form>
+
+            <!-- Order Confirmation Banner -->
+            <div id="order-confirmation-box" class="hidden mt-5 p-4 rounded-2xl bg-[#19C5B5]/10 border border-[#19C5B5]/40 text-xs space-y-1.5">
+              <div class="font-display font-bold text-sm text-[#19C5B5] flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                <span>Order Recorded — Reference: <span id="order-ref-code" class="font-mono underline"></span></span>
+              </div>
+              <p class="text-nx-muted leading-relaxed">
+                Saved locally in your browser session and visible in your Client Portal & Admin Console. Configure a live Node.js/REST webhook in Admin Settings to dispatch orders to your production server.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT 5 COLS: ONLINE CONSULTATION BOOKING -->
+          <div class="lg:col-span-5 nx-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div>
+                <span class="font-mono text-xs uppercase text-[#19C5B5]">Discovery Call</span>
+                <h2 class="font-display font-extrabold text-2xl mt-0.5">Book Consultation</h2>
+              </div>
+              <i data-lucide="calendar-clock" class="w-6 h-6 text-[#19C5B5]"></i>
+            </div>
+
+            <form id="booking-form" class="space-y-4" novalidate>
+              <div>
+                <label for="booking-service" class="block text-xs font-semibold mb-1.5">Topic / Service *</label>
+                <select id="booking-service" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#19C5B5] focus:outline-none"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="booking-date" class="block text-xs font-semibold mb-1.5">Preferred Date *</label>
+                  <input id="booking-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#19C5B5] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="booking-time" class="block text-xs font-semibold mb-1.5">Time Slot *</label>
+                  <select id="booking-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#19C5B5] focus:outline-none">
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="04:30 PM">04:30 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="booking-name" class="block text-xs font-semibold mb-1.5">Your Name *</label>
+                <input id="booking-name" type="text" required placeholder="Jordan Taylor" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#19C5B5] focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="booking-email" class="block text-xs font-semibold mb-1.5">Email Address *</label>
+                <input id="booking-email" type="email" required placeholder="jordan@business.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#19C5B5] focus:outline-none" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#19C5B5] hover:opacity-95 text-[#0B1220] font-bold text-sm transition-all">
+                Confirm Consultation Slot
+              </button>
+            </form>
+
+            <!-- Live Booked Slots Status -->
+            <div class="mt-6 pt-5 border-t border-nx-border">
+              <div class="text-xs font-semibold mb-2.5 flex items-center justify-between">
+                <span>Scheduled Consultations (Session)</span>
+                <span id="booking-count-badge" class="font-mono text-[11px] text-[#19C5B5]">0 Active</span>
+              </div>
+              <div id="booking-status-list" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: ABOUT US PAGE
+    ==================================================================== -->
+    <section id="view-about" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">About NEXORA BUSINESS</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+              Bridging Strategy, Design & Modern Engineering.
+            </h1>
+            <p class="text-sm sm:text-base text-nx-muted leading-relaxed">
+              NEXORA BUSINESS was established to help modern organizations translate ambitious ideas into dependable, high-performing digital products. Rather than treating design, software engineering, and marketing as isolated silos, we integrate them into one unified delivery workflow.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="nx-card rounded-2xl p-4">
+                <div class="font-display font-bold text-base text-[#4F7CFF]">Our Mission</div>
+                <p class="text-xs text-nx-muted mt-1 leading-relaxed">Empower businesses with transparent, scalable, and user-centered digital solutions that create lasting value.</p>
+              </div>
+              <div class="nx-card rounded-2xl p-4">
+                <div class="font-display font-bold text-base text-[#19C5B5]">Our Vision</div>
+                <p class="text-xs text-nx-muted mt-1 leading-relaxed">Become the trusted long-term digital transformation partner for forward-thinking enterprises worldwide.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <img
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
+              alt="Corporate strategy discussion inside a modern architectural office environment"
+              class="w-full aspect-[16/10] object-cover rounded-3xl border border-nx-border shadow-xl"
+            />
+          </div>
+        </div>
+
+        <!-- 4-Step Work Process -->
+        <div>
+          <div class="max-w-2xl mb-10">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">How We Deliver</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Our 4-Stage Execution Framework</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="nx-card rounded-2xl p-6">
+              <span class="font-mono text-xs font-bold text-[#4F7CFF]">STEP 01</span>
+              <h3 class="font-display font-bold text-lg mt-2">Discovery & Audit</h3>
+              <p class="text-xs text-nx-muted mt-2 leading-relaxed">We analyze your market positioning, technical requirements, and commercial objectives to define a clear roadmap.</p>
+            </div>
+            <div class="nx-card rounded-2xl p-6">
+              <span class="font-mono text-xs font-bold text-[#19C5B5]">STEP 02</span>
+              <h3 class="font-display font-bold text-lg mt-2">UI/UX Architecture</h3>
+              <p class="text-xs text-nx-muted mt-2 leading-relaxed">Interactive wireframes, visual identity systems, and conversion-focused prototypes crafted for clarity.</p>
+            </div>
+            <div class="nx-card rounded-2xl p-6">
+              <span class="font-mono text-xs font-bold text-[#4F7CFF]">STEP 03</span>
+              <h3 class="font-display font-bold text-lg mt-2">Agile Engineering</h3>
+              <p class="text-xs text-nx-muted mt-2 leading-relaxed">Clean, semantic, responsive implementation with continuous staging previews and rigorous quality testing.</p>
+            </div>
+            <div class="nx-card rounded-2xl p-6">
+              <span class="font-mono text-xs font-bold text-[#19C5B5]">STEP 04</span>
+              <h3 class="font-display font-bold text-lg mt-2">Launch & Growth</h3>
+              <p class="text-xs text-nx-muted mt-2 leading-relaxed">Seamless deployment, SEO instrumentation, analytics tracking, and ongoing technical support.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Departments (No fabricated employee personas) -->
+        <div>
+          <div class="max-w-2xl mb-8">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Specialized Practice Areas</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Our Core Studio Divisions</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="nx-card rounded-2xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="Digital product strategy and consulting practice" class="w-full aspect-[16/10] object-cover" />
+              <div class="p-5">
+                <h3 class="font-display font-bold text-lg">Digital Strategy & Consulting</h3>
+                <p class="text-xs text-nx-muted mt-1.5">Business analysis, digital roadmapping, and conversion architecture.</p>
+              </div>
+            </div>
+            <div class="nx-card rounded-2xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80" alt="UI UX design and brand identity workspace" class="w-full aspect-[16/10] object-cover" />
+              <div class="p-5">
+                <h3 class="font-display font-bold text-lg">Experience & Brand Design</h3>
+                <p class="text-xs text-nx-muted mt-1.5">Interface design systems, brand guidelines, and visual communication.</p>
+              </div>
+            </div>
+            <div class="nx-card rounded-2xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Full-stack web and cloud engineering team" class="w-full aspect-[16/10] object-cover" />
+              <div class="p-5">
+                <h3 class="font-display font-bold text-lg">Web & Cloud Engineering</h3>
+                <p class="text-xs text-nx-muted mt-1.5">Modern web applications, e-commerce platforms, and technical infrastructure.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 6: CONTACT PAGE
+    ==================================================================== -->
+    <section id="view-contact" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">Get In Touch</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Start a Conversation</h1>
+          <p class="text-sm sm:text-base text-nx-muted mt-2">Have a question about our services, timelines, or custom enterprise solutions? Send us a message directly.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 nx-card rounded-3xl p-6 sm:p-8">
+            <form id="contact-inquiry-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold mb-1.5">Your Name *</label>
+                  <input id="contact-name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold mb-1.5">Email Address *</label>
+                  <input id="contact-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-xs font-semibold mb-1.5">Subject *</label>
+                <input id="contact-subject" type="text" required placeholder="Project inquiry, partnership, or support" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold mb-1.5">Message *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Tell us about your timeline and goals..." class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm focus:border-[#4F7CFF] focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="px-6 py-3.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white font-semibold text-sm transition-all">
+                Send Inquiry
+              </button>
+            </form>
+          </div>
+
+          <!-- Configurable Business Contact Details & Map Card -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="nx-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg">Direct Channels</h2>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-nx-bg border border-nx-border text-nx-muted">CONFIGURABLE</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="mail" class="w-4 h-4 text-[#4F7CFF] mt-1 shrink-0"></i>
+                  <div>
+                    <div class="text-xs text-nx-muted">Business Email</div>
+                    <div id="disp-contact-email" class="font-medium">contact@nexorabusiness.example</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 text-[#19C5B5] mt-1 shrink-0"></i>
+                  <div>
+                    <div class="text-xs text-nx-muted">Telephone</div>
+                    <div id="disp-contact-phone" class="font-medium">+1 (555) 019-2834</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-[#4F7CFF] mt-1 shrink-0"></i>
+                  <div>
+                    <div class="text-xs text-nx-muted">Office Location</div>
+                    <div id="disp-contact-address" class="font-medium">Suite 400, Innovation District (Configurable Address)</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i data-lucide="clock" class="w-4 h-4 text-[#19C5B5] mt-1 shrink-0"></i>
+                  <div>
+                    <div class="text-xs text-nx-muted">Business Hours</div>
+                    <div id="disp-contact-hours" class="font-medium">Mon – Fri: 09:00 AM – 06:00 PM</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Instant Messenger Links -->
+              <div class="pt-3 border-t border-nx-border flex flex-wrap gap-2.5">
+                <a href="https://wa.me/15550192834" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] font-semibold text-xs text-center hover:bg-[#19C5B5]/25 transition-colors">
+                  WhatsApp Chat
+                </a>
+                <a href="https://t.me/nexorabusiness" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] font-semibold text-xs text-center hover:bg-[#4F7CFF]/25 transition-colors">
+                  Telegram Desk
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Map Preview Card -->
+            <div class="nx-card rounded-3xl overflow-hidden">
+              <div class="p-4 border-b border-nx-border flex items-center justify-between text-xs">
+                <span class="font-semibold">Regional Operations Hub</span>
+                <span class="font-mono text-[#19C5B5]">ACTIVE DESK</span>
+              </div>
+              <div class="h-44 bg-[#0B1220] relative flex items-center justify-center p-6 text-center bg-[radial-gradient(#263449_1px,transparent_1px)] [background-size:18px_18px]">
+                <div class="px-4 py-3 rounded-2xl bg-[#111C2E] border border-[#4F7CFF]/40 shadow-lg">
+                  <div class="font-display font-bold text-sm text-white">NEXORA BUSINESS HQ</div>
+                  <div class="text-[11px] text-[#94A3B8] mt-0.5">Configure coordinates or Google Maps embed in Admin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 7: CUSTOMER ACCOUNT PORTAL (LOGIN / REGISTER / PRIVATE DASHBOARD)
+    ==================================================================== -->
+    <section id="view-account" class="app-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <!-- Auth Card (Shown when logged out) -->
+        <div id="customer-auth-wrapper" class="max-w-md mx-auto nx-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-2 mb-6 bg-nx-bg p-1 rounded-xl border border-nx-border">
+            <button type="button" id="tab-login-btn" class="flex-1 py-2 rounded-lg bg-[#4F7CFF] text-white text-xs font-semibold">Sign In</button>
+            <button type="button" id="tab-register-btn" class="flex-1 py-2 rounded-lg text-xs font-medium text-nx-muted">Create Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="customer-login-form" class="space-y-4">
+            <h2 class="font-display font-bold text-xl">Client Portal Access</h2>
+            <p class="text-xs text-nx-muted">Sign in to view your private service orders, consultation bookings, and saved services.</p>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address</label>
+              <input id="login-email" type="email" required placeholder="client@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Password</label>
+              <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <button type="button" id="forgot-password-btn" class="text-[#4F7CFF] hover:underline">Forgot password?</button>
+              <button type="button" id="demo-client-fill-btn" class="text-[#19C5B5] hover:underline">Use Demo Client</button>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Sign In to Portal</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="customer-register-form" class="hidden space-y-4">
+            <h2 class="font-display font-bold text-xl">Register Client Account</h2>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Full Name</label>
+              <input id="reg-name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Business Email</label>
+              <input id="reg-email" type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Password</label>
+              <input id="reg-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold text-sm">Create Account</button>
+          </form>
+        </div>
+
+        <!-- Logged-In Private Customer Dashboard -->
+        <div id="customer-portal-dashboard" class="hidden space-y-8">
+          <div class="nx-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-[#19C5B5] uppercase">Verified Session</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">Welcome, <span id="portal-user-name">Client</span></h1>
+              <p id="portal-user-email" class="text-xs text-nx-muted mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" data-route="pricing" class="px-4 py-2.5 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">+ New Order</button>
+              <button type="button" id="customer-logout-btn" class="px-4 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs font-semibold hover:border-red-400">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Private Orders -->
+            <div class="nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4 flex items-center gap-2">
+                <i data-lucide="package" class="w-4 h-4 text-[#4F7CFF]"></i> My Service Orders
+              </h2>
+              <div id="portal-orders-list" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- Booking History -->
+            <div class="nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4 flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-[#19C5B5]"></i> My Bookings
+              </h2>
+              <div id="portal-bookings-list" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- Saved Services -->
+            <div class="nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4 flex items-center gap-2">
+                <i data-lucide="bookmark" class="w-4 h-4 text-[#4F7CFF]"></i> Saved Services
+              </h2>
+              <div id="portal-saved-services" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 8: PROTECTED ADMIN DASHBOARD & NODE.JS BACKEND BLUEPRINT
+    ==================================================================== -->
+    <section id="view-admin" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <!-- Admin Authentication Gate -->
+        <div id="admin-auth-gate" class="max-w-md mx-auto nx-card rounded-3xl p-6 sm:p-8">
+          <div class="w-11 h-11 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h1 class="font-display font-extrabold text-2xl">Administrator Console</h1>
+          <p class="text-xs text-nx-muted mt-1 mb-5">Protected management workspace for orders, bookings, services, pricing, and backend architecture.</p>
+
+          <form id="admin-login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Admin Email</label>
+              <input id="admin-email-input" type="email" required placeholder="admin@nexorabusiness.example" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Admin Passcode</label>
+              <input id="admin-pass-input" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-sm" />
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <button type="button" id="admin-demo-fill-btn" class="text-[#19C5B5] font-semibold hover:underline">Fill Admin Demo Credentials</button>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Unlock Admin Dashboard</button>
+          </form>
+        </div>
+
+        <!-- Authorized Admin Workspace -->
+        <div id="admin-workspace" class="hidden space-y-8">
+          <div class="nx-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-[#19C5B5]">AUTHORIZED ADMINISTRATOR</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">NEXORA Operations Control</h1>
+            </div>
+            <button type="button" id="admin-logout-btn" class="px-4 py-2 rounded-xl border border-nx-border bg-nx-bg text-xs font-semibold">Lock Console</button>
+          </div>
+
+          <!-- Admin KPI Summary -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="nx-card rounded-2xl p-5">
+              <div class="text-xs text-nx-muted">Total Session Orders</div>
+              <div id="admin-stat-orders" class="font-display font-extrabold text-2xl text-[#4F7CFF] mt-1">0</div>
+            </div>
+            <div class="nx-card rounded-2xl p-5">
+              <div class="text-xs text-nx-muted">Scheduled Bookings</div>
+              <div id="admin-stat-bookings" class="font-display font-extrabold text-2xl text-[#19C5B5] mt-1">0</div>
+            </div>
+            <div class="nx-card rounded-2xl p-5">
+              <div class="text-xs text-nx-muted">Active Service Catalog</div>
+              <div id="admin-stat-services" class="font-display font-extrabold text-2xl mt-1">10</div>
+            </div>
+            <div class="nx-card rounded-2xl p-5">
+              <div class="text-xs text-nx-muted">Backend Storage Mode</div>
+              <div class="font-mono font-bold text-sm text-[#19C5B5] mt-2">LocalStorage + REST Ready</div>
+            </div>
+          </div>
+
+          <!-- Admin Tabs -->
+          <div class="flex flex-wrap gap-2 border-b border-nx-border pb-3">
+            <button type="button" data-atab="orders" class="admin-tab-btn active px-4 py-2 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Manage Orders & Bookings</button>
+            <button type="button" data-atab="catalog" class="admin-tab-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Services & Pricing</button>
+            <button type="button" data-atab="architecture" class="admin-tab-btn px-4 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Multi-File & Node.js Architecture</button>
+          </div>
+
+          <!-- Tab 1: Orders & Bookings -->
+          <div id="admin-pane-orders" class="admin-pane grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4">Customer Service Orders</h2>
+              <div id="admin-orders-table" class="space-y-3 text-xs"></div>
+            </div>
+            <div class="nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4">Consultation Bookings</h2>
+              <div id="admin-bookings-table" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Add / Edit Services & Contact Config -->
+          <div id="admin-pane-catalog" class="admin-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4">Add New Service</h2>
+              <form id="admin-add-service-form" class="space-y-3 text-xs">
+                <input id="new-svc-title" type="text" required placeholder="Service Title (e.g., Cloud Security Audit)" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+                <input id="new-svc-price" type="number" required min="50" placeholder="Starting Sample Price (USD)" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+                <input id="new-svc-delivery" type="text" required placeholder="Delivery Timeline (e.g., 1-2 Weeks)" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+                <textarea id="new-svc-desc" rows="3" required placeholder="Detailed service description..." class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold">Add to Service Catalog</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 nx-card rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg mb-4">Active Services & Sample Pricing</h2>
+              <div id="admin-services-list" class="space-y-2.5 text-xs max-h-[420px] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Separated Multi-File & Node.js Backend Architecture Reference -->
+          <div id="admin-pane-architecture" class="admin-pane hidden nx-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg">Production Multi-File & Node.js Backend Blueprint</h2>
+              <button type="button" id="copy-arch-btn" class="px-3.5 py-1.5 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Copy Setup Blueprint</button>
+            </div>
+            <p class="text-xs text-nx-muted">
+              To deploy NEXORA BUSINESS with persistent PostgreSQL/MongoDB storage, JWT customer authentication, and automated admin email dispatch, organize your repository using the production architecture below:
+            </p>
+            <pre id="arch-code-block" class="p-4 rounded-2xl bg-[#0B1220] text-[#F8FAFC] border border-[#263449] font-mono text-xs overflow-x-auto leading-relaxed">nexora-business/
+├── public/
+│   ├── index.html          # Main corporate landing & navigation shell
+│   ├── about.html          # Company story, mission, process & divisions
+│   ├── services.html       # 10-service catalog & detail view templates
+│   ├── portfolio.html      # Filterable case studies gallery
+│   ├── pricing.html        # Configurable packages, order & booking forms
+│   ├── contact.html        # Business contact desk & map integration
+│   ├── login.html          # Customer & admin authentication
+│   ├── css/style.css       # Theme tokens (#0B1220 / #111C2E / #4F7CFF / #19C5B5)
+│   └── js/
+│       ├── main.js         # State management, theme switcher & routing
+│       ├── services.js     # Catalog rendering & order dispatch
+│       ├── forms.js        # Validation & REST API integration
+│       └── animations.js   # IntersectionObserver scroll reveals
+└── server/
+    ├── server.js           # Express.js REST API + CORS + Helmet security
+    ├── routes/
+    │   ├── orders.js       # POST /api/orders & PATCH /api/orders/:id/status
+    │   ├── bookings.js     # GET/POST /api/bookings (slot conflict prevention)
+    │   └── auth.js         # JWT login, registration & role-based admin middleware
+    └── schema.sql          # Users, Services, Orders, Bookings & Portfolio tables</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       COMPREHENSIVE CORPORATE FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-nx-border bg-nx-surface mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-nx-border">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F7CFF] to-[#19C5B5] flex items-center justify-center font-display font-extrabold text-white">N</div>
+            <div>
+              <div class="font-display font-extrabold text-base">NEXORA BUSINESS</div>
+              <div class="font-mono text-[10px] text-[#19C5B5]">YOUR VISION. OUR EXPERTISE. REAL RESULTS.</div>
+            </div>
+          </div>
+          <p class="text-xs text-nx-muted leading-relaxed max-w-sm">
+            International digital engineering, brand design, and growth consultancy delivering measurable business infrastructure.
+          </p>
+          <div class="flex items-center gap-2.5">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg border border-nx-border hover:border-[#4F7CFF] text-nx-muted hover:text-nx-text">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="p-2 rounded-lg border border-nx-border hover:border-[#4F7CFF] text-nx-muted hover:text-nx-text">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-lg border border-nx-border hover:border-[#4F7CFF] text-nx-muted hover:text-nx-text">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-xs">
+          <div class="font-display font-bold text-sm">Navigation</div>
+          <ul class="space-y-2 text-nx-muted">
+            <li><button type="button" data-route="home" class="hover:text-[#4F7CFF]">Home</button></li>
+            <li><button type="button" data-route="about" class="hover:text-[#4F7CFF]">About Us</button></li>
+            <li><button type="button" data-route="services" class="hover:text-[#4F7CFF]">Services</button></li>
+            <li><button type="button" data-route="portfolio" class="hover:text-[#4F7CFF]">Portfolio</button></li>
+            <li><button type="button" data-route="pricing" class="hover:text-[#4F7CFF]">Pricing & Order</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-xs">
+          <div class="font-display font-bold text-sm">Core Services</div>
+          <ul class="space-y-2 text-nx-muted">
+            <li><button type="button" data-route="services" class="hover:text-[#19C5B5]">Website Development</button></li>
+            <li><button type="button" data-route="services" class="hover:text-[#19C5B5]">UI/UX & Brand Identity</button></li>
+            <li><button type="button" data-route="services" class="hover:text-[#19C5B5]">E-commerce Solutions</button></li>
+            <li><button type="button" data-route="services" class="hover:text-[#19C5B5]">SEO & Digital Marketing</button></li>
+            <li><button type="button" data-route="services" class="hover:text-[#19C5B5]">Business & IT Consulting</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-xs">
+          <div class="font-display font-bold text-sm">Contact & Legal</div>
+          <p class="text-nx-muted">contact@nexorabusiness.example</p>
+          <p class="text-nx-muted">+1 (555) 019-2834</p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" id="open-privacy-modal" class="text-[#4F7CFF] hover:underline">Privacy Policy</button>
+            <button type="button" id="open-terms-modal" class="text-[#4F7CFF] hover:underline">Terms of Service</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-nx-muted">
+        <div>© 2026 NEXORA BUSINESS. All rights reserved.</div>
+        <div>Demo metrics & sample pricing displayed for platform evaluation.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALS: SERVICE DETAIL, PORTFOLIO CASE STUDY & LEGAL POLICIES
+  ====================================================================== -->
+  <!-- Service Detail Modal -->
+  <div id="service-detail-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nx-card w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-52 sm:h-60 bg-[#0B1220]">
+        <img id="svc-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="close-svc-modal" aria-label="Close Service Details" class="absolute top-4 right-4 p-2 rounded-full bg-[#0B1220]/80 text-white hover:bg-[#4F7CFF]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="absolute bottom-4 left-6">
+          <span id="svc-modal-delivery" class="px-3 py-1 rounded-full bg-[#0B1220]/85 text-[#19C5B5] font-mono text-xs"></span>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <h2 id="svc-modal-title" class="font-display font-extrabold text-2xl"></h2>
+          <div class="text-right">
+            <div class="text-[11px] font-mono text-nx-muted">SAMPLE STARTING RATE</div>
+            <div id="svc-modal-price" class="font-display font-extrabold text-xl text-[#4F7CFF]"></div>
+          </div>
+        </div>
+        <p id="svc-modal-desc" class="text-sm text-nx-muted leading-relaxed"></p>
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider mb-2.5">Key Deliverables & Benefits</h3>
+          <ul id="svc-modal-benefits" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-nx-bg border border-nx-border text-xs">
+          <div class="font-semibold text-[#19C5B5] mb-1">Service FAQ</div>
+          <p id="svc-modal-faq" class="text-nx-muted"></p>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" id="svc-modal-order-btn" class="flex-1 py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Order This Service</button>
+          <button type="button" id="svc-modal-save-btn" class="px-4 py-3 rounded-xl border border-nx-border font-semibold text-xs flex items-center gap-1.5">
+            <i data-lucide="bookmark" class="w-4 h-4 text-[#19C5B5]"></i> Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Case Study Modal -->
+  <div id="portfolio-detail-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nx-card w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-56 bg-[#0B1220]">
+        <img id="port-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="close-port-modal" class="absolute top-4 right-4 p-2 rounded-full bg-[#0B1220]/80 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <div class="flex items-center gap-2">
+          <span id="port-modal-industry" class="px-2.5 py-0.5 rounded-full bg-[#4F7CFF]/15 text-[#4F7CFF] font-mono text-xs"></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-mono text-[10px]">DEMONSTRATION CASE STUDY</span>
+        </div>
+        <h2 id="port-modal-title" class="font-display font-extrabold text-2xl"></h2>
+        <p id="port-modal-desc" class="text-sm text-nx-muted leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-nx-bg border border-nx-border text-xs space-y-2">
+          <div class="font-semibold">Scope & Services Provided</div>
+          <p id="port-modal-services" class="text-nx-muted"></p>
+          <div class="font-semibold pt-2">Architecture Notes</div>
+          <p id="port-modal-notes" class="text-nx-muted"></p>
+        </div>
+        <button type="button" id="port-modal-cta" class="w-full py-3 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold text-sm">Request a Similar Solution</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Policy Modal -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nx-card w-full max-w-xl rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="legal-modal-title" class="font-display font-extrabold text-xl">Privacy Policy</h2>
+        <button type="button" id="close-legal-modal" class="p-2 rounded-lg hover:bg-nx-bg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="legal-modal-body" class="text-xs text-nx-muted leading-relaxed space-y-3 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * NEXORA BUSINESS — Complete Interactive Platform Script
+     * Structured across Data Catalog, Theme Engine, Multi-View Router,
+     * Validated Service Order & Booking Engine, Customer Portal & Admin Dashboard.
+     */
+    (function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. REAL CORPORATE PHOTOGRAPHY & 10-SERVICE CATALOG
+      // ===================================================================
+      const INITIAL_SERVICES = [
+        {
+          id: 'web-dev',
+          title: 'Website Development',
+          price: 1200,
+          delivery: '2 – 4 Weeks',
+          image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
+          desc: 'Custom, responsive corporate websites and web applications engineered for speed, accessibility, and search visibility.',
+          benefits: ['Responsive Mobile-First Architecture', 'Semantic HTML5 & Modern ES6+', 'Technical SEO & Core Web Vitals', 'CMS & API Integration Ready'],
+          faq: 'Includes staging deployment, cross-browser QA, and full source code handover upon completion.'
+        },
+        {
+          id: 'ui-ux',
+          title: 'UI/UX Design',
+          price: 850,
+          delivery: '1 – 3 Weeks',
+          image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80',
+          desc: 'User-centered interface systems, interactive wireframes, and high-converting customer journeys crafted in Figma.',
+          benefits: ['Interactive Clickable Prototypes', 'Component & Token Design System', 'User Flow & Conversion Audits', 'Developer-Ready Specifications'],
+          faq: 'You receive organized design source files, typography scales, and responsive breakpoints.'
+        },
+        {
+          id: 'branding',
+          title: 'Branding & Logo Design',
+          price: 650,
+          delivery: '1 – 2 Weeks',
+          image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80',
+          desc: 'Distinctive visual identities, custom vector marks, color architecture, and comprehensive brand usage manuals.',
+          benefits: ['Custom Vector Logo Suite (SVG/EPS)', 'Corporate Color & Type Guidelines', 'Social & Stationery Templates', 'Brand Positioning Framework'],
+          faq: 'Includes multiple initial concept directions and iterative refinement rounds.'
+        },
+        {
+          id: 'digital-marketing',
+          title: 'Digital Marketing',
+          price: 750,
+          delivery: 'Ongoing / Monthly',
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+          desc: 'Data-backed multi-channel acquisition campaigns across search, paid social, and B2B lead funnels.',
+          benefits: ['Targeted Paid Campaign Setup', 'Conversion Tracking & Attribution', 'Landing Page Funnel Optimization', 'Transparent Bi-Weekly Reporting'],
+          faq: 'Ad spend is billed directly by ad platforms so you maintain 100% visibility into media budgets.'
+        },
+        {
+          id: 'seo',
+          title: 'SEO Optimization',
+          price: 550,
+          delivery: '2 – 6 Weeks',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+          desc: 'Comprehensive technical site audits, schema markup, keyword architecture, and authority content roadmaps.',
+          benefits: ['Full Technical Crawl & Speed Audit', 'On-Page Metadata & Schema Setup', 'Competitor Keyword Gap Analysis', 'Search Console Instrumentation'],
+          faq: 'Focused on sustainable, white-hat search architecture and measurable organic visibility.'
+        },
+        {
+          id: 'social-media',
+          title: 'Social Media Management',
+          price: 500,
+          delivery: 'Monthly Retainer',
+          image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80',
+          desc: 'Consistent executive brand storytelling, editorial calendars, and branded visual content for LinkedIn and Instagram.',
+          benefits: ['Monthly Content Strategy Calendar', 'Custom Branded Post Graphics', 'Copywriting & Audience Engagement', 'Monthly Reach & Growth Analytics'],
+          faq: 'All posts are queued for your review and approval prior to scheduled publication.'
+        },
+        {
+          id: 'graphic-design',
+          title: 'Graphic Design',
+          price: 400,
+          delivery: '3 – 7 Business Days',
+          image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80',
+          desc: 'High-impact pitch decks, corporate brochures, event visuals, and digital campaign collateral.',
+          benefits: ['Investor & Sales Pitch Decks', 'Print-Ready Brochures & Packaging', 'Digital Ad & Banner Suites', 'Editable Source Files Included'],
+          faq: 'Delivered in print-ready CMYK PDF and high-resolution digital RGB formats.'
+        },
+        {
+          id: 'ecommerce',
+          title: 'E-commerce Development',
+          price: 1800,
+          delivery: '3 – 6 Weeks',
+          image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+          desc: 'Scalable online storefronts with streamlined checkout UX, inventory sync, and secure payment gateway integration.',
+          benefits: ['Custom Product Catalog & Filtering', 'Stripe / PayPal Checkout Integration', 'Mobile-Optimized Cart Experience', 'Order & Inventory Dashboard'],
+          faq: 'Built with PCI-compliant payment flows and fast product page load performance.'
+        },
+        {
+          id: 'consulting',
+          title: 'Business Consulting',
+          price: 600,
+          delivery: '1 – 2 Weeks',
+          image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+          desc: 'Strategic digital transformation workshops, workflow automation audits, and go-to-market execution plans.',
+          benefits: ['Digital Stack & Process Audit', 'Lead Generation Funnel Blueprint', 'KPI & Operational Roadmapping', 'Executive Advisory Sessions'],
+          faq: 'Concludes with an actionable 90-day implementation playbook tailored to your team.'
+        },
+        {
+          id: 'it-support',
+          title: 'IT Support',
+          price: 450,
+          delivery: '24 – 48h SLA',
+          image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
+          desc: 'Proactive website maintenance, cloud hosting management, SSL security monitoring, and technical troubleshooting.',
+          benefits: ['Uptime & Security Patch Monitoring', 'Automated Cloud Backups', 'Domain, DNS & SSL Management', 'Priority Technical Helpdesk'],
+          faq: 'Keeps your digital infrastructure secure, updated, and resilient around the clock.'
+        }
+      ];
+
+      const PORTFOLIO_PROJECTS = [
+        {
+          id: 'proj-fintech',
+          title: 'Vanguard Ledger Corporate Platform',
+          category: 'Web',
+          industry: 'Financial Technology (Demo)',
+          image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration enterprise web platform featuring interactive product architecture diagrams and investor portal workflows.',
+          services: 'Website Development, UI/UX Design, Technical SEO',
+          notes: 'Built with modular responsive grid architecture, WCAG AA contrast tokens, and sub-second page transitions.'
+        },
+        {
+          id: 'proj-retail',
+          title: 'Nordic Home & Living Storefront',
+          category: 'E-commerce',
+          industry: 'Modern Retail (Demo)',
+          image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration direct-to-consumer e-commerce flagship with visual room collections and streamlined mobile checkout.',
+          services: 'E-commerce Development, Graphic Design, SEO Optimization',
+          notes: 'Structured around fast product filtering, responsive imagery, and clear shipping/return transparency.'
+        },
+        {
+          id: 'proj-apex',
+          title: 'Apex Global Advisory Rebrand',
+          category: 'Branding',
+          industry: 'Management Consulting (Demo)',
+          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration corporate identity overhaul, executive pitch deck templates, and digital brand guidelines.',
+          services: 'Branding & Logo Design, Business Consulting',
+          notes: 'Created a cohesive visual language spanning print reports, social channels, and web properties.'
+        },
+        {
+          id: 'proj-cloud',
+          title: 'Stratos Cloud Analytics SaaS',
+          category: 'Web',
+          industry: 'B2B Cloud Software (Demo)',
+          image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration SaaS marketing site with interactive pricing calculator, documentation hub, and lead capture.',
+          services: 'Website Development, UI/UX Design, Digital Marketing',
+          notes: 'Designed to guide enterprise buyers from technical overview to live demo booking.'
+        },
+        {
+          id: 'proj-growth',
+          title: 'Meridian Health Digital Acquisition',
+          category: 'Marketing',
+          industry: 'Healthcare Services (Demo)',
+          image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration multi-channel search visibility and patient appointment funnel optimization initiative.',
+          services: 'SEO Optimization, Digital Marketing, Social Media Management',
+          notes: 'Focused on local search architecture, accessible patient forms, and transparent reporting.'
+        },
+        {
+          id: 'proj-studio',
+          title: 'Kroma Industrial Design Catalog',
+          category: 'E-commerce',
+          industry: 'Industrial Hardware (Demo)',
+          image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
+          desc: 'Demonstration B2B specification catalog and custom quote ordering portal for architectural hardware.',
+          services: 'E-commerce Development, IT Support, UI/UX Design',
+          notes: 'Integrated CAD spec downloads with bulk order request workflows.'
+        }
+      ];
+
+      const FAQ_DATA = [
+        {
+          q: 'How do service orders and project kickoffs work?',
+          a: 'Once you submit a service order or book a consultation, our team reviews your requirements, confirms exact deliverables and milestones, and initiates discovery within 1 business day.'
+        },
+        {
+          q: 'Are the prices shown on the website fixed or customizable?',
+          a: 'The prices displayed are configurable sample starting rates for standard scopes. We provide a tailored, transparent proposal once we review your specific project requirements.'
+        },
+        {
+          q: 'Do we receive full ownership of source code and design files?',
+          a: 'Yes. Upon project completion, you receive 100% ownership of all custom code repositories, vector brand assets, and design source files.'
+        },
+        {
+          q: 'Can NEXORA BUSINESS support our website after launch?',
+          a: 'Absolutely. Our IT Support and Digital Marketing packages offer ongoing maintenance, security monitoring, SEO, and feature iteration.'
+        }
+      ];
+
+      // ===================================================================
+      // 2. LOCALSTORAGE STATE & PERSISTENCE
+      // ===================================================================
+      const DB_KEY = 'nexora_business_platform_v1';
+      let appData = {
+        services: INITIAL_SERVICES,
+        pricing: { basic: 590, pro: 1490, enterprise: 3200 },
+        orders: [],
+        bookings: [],
+        currentUser: null,
+        savedServiceIds: ['web-dev', 'ui-ux'],
+        isAdminAuthorized: false
+      };
+
+      try {
+        const stored = localStorage.getItem(DB_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          appData = { ...appData, ...parsed };
+          if (!Array.isArray(appData.services) || !appData.services.length) {
+            appData.services = INITIAL_SERVICES;
+          }
+        }
+      } catch (_) {}
+
+      function saveAppData() {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(appData));
+        } catch (_) {}
+      }
+
+      function showToast(msg, type = 'primary') {
+        const stack = document.getElementById('toast-stack');
+        const toast = document.createElement('div');
+        const dotColor = type === 'teal' ? 'bg-[#19C5B5]' : type === 'error' ? 'bg-red-500' : 'bg-[#4F7CFF]';
+        toast.className = 'nx-card px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-medium pointer-events-auto transition-all duration-300';
+        toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
+        stack.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ===================================================================
+      // 3. THEME SWITCHER (DARK #0B1220 / LIGHT #F8FAFC)
+      // ===================================================================
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+
+      function applyTheme(isDark) {
+        htmlEl.classList.toggle('dark', isDark);
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+        localStorage.setItem('nexora_theme', isDark ? 'dark' : 'light');
+      }
+
+      const savedTheme = localStorage.getItem('nexora_theme');
+      applyTheme(savedTheme ? savedTheme === 'dark' : true);
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        applyTheme(!htmlEl.classList.contains('dark'));
+      });
+
+      // ===================================================================
+      // 4. MULTI-VIEW NAVIGATION CONTROLLER
+      // ===================================================================
+      const mobilePanel = document.getElementById('mobile-nav-panel');
+
+      function navigateTo(route) {
+        document.querySelectorAll('.app-view').forEach((sec) => sec.classList.remove('active'));
+        const target = document.getElementById(`view-${route}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          const active = btn.dataset.route === route;
+          btn.classList.toggle('text-[#4F7CFF]', active);
+          btn.classList.toggle('bg-[#4F7CFF]/10', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-nx-muted', !active);
+        });
+
+        mobilePanel.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (route === 'account') renderCustomerPortal();
+        if (route === 'admin') renderAdminDashboard();
+      }
+
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(btn.dataset.route);
+        });
+      });
+
+      document.getElementById('mobile-nav-btn').addEventListener('click', () => {
+        mobilePanel.classList.toggle('hidden');
+      });
+
+      // ===================================================================
+      // 5. RENDER SERVICES, PORTFOLIO, PRICING & FAQ
+      // ===================================================================
+      let activeModalService = null;
+
+      function createServiceCardHtml(svc) {
+        return `
+          <article class="nx-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-[#0B1220] overflow-hidden">
+                <img src="${svc.image}" alt="${escapeHtml(svc.title)} professional service" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0B1220]/85 text-[#19C5B5] font-mono text-[11px]">${escapeHtml(svc.delivery)}</span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-lg">${escapeHtml(svc.title)}</h3>
+                  <span class="font-mono text-xs font-semibold text-[#4F7CFF] shrink-0">From $${svc.price}</span>
+                </div>
+                <p class="text-xs text-nx-muted mt-2 leading-relaxed line-clamp-3">${escapeHtml(svc.desc)}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex items-center gap-2.5">
+              <button type="button" data-open-svc="${svc.id}" class="flex-1 py-2.5 rounded-xl border border-nx-border hover:border-[#4F7CFF] text-xs font-semibold transition-colors">
+                Learn More
+              </button>
+              <button type="button" data-order-svc="${svc.id}" class="flex-1 py-2.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white text-xs font-semibold transition-colors">
+                Order Now
+              </button>
+            </div>
+          </article>`;
+      }
+
+      function renderServicesViews() {
+        const searchVal = (document.getElementById('service-search-input')?.value || '').toLowerCase();
+        const filtered = appData.services.filter(
+          (s) => s.title.toLowerCase().includes(searchVal) || s.desc.toLowerCase().includes(searchVal)
+        );
+
+        document.getElementById('home-services-grid').innerHTML = appData.services.slice(0, 6).map(createServiceCardHtml).join('');
+        document.getElementById('all-services-grid').innerHTML = filtered.map(createServiceCardHtml).join('');
+
+        // Populate Order & Booking Dropdowns
+        const optionsHtml = appData.services
+          .map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)} (From $${s.price})</option>`)
+          .join('');
+        document.getElementById('order-service-select').innerHTML = optionsHtml;
+        document.getElementById('booking-service').innerHTML = optionsHtml;
+
+        // Bind Learn More & Order Now buttons
+        document.querySelectorAll('[data-open-svc]').forEach((btn) => {
+          btn.addEventListener('click', () => openServiceModal(btn.dataset.openSvc));
+        });
+
+        document.querySelectorAll('[data-order-svc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const svc = appData.services.find((s) => s.id === btn.dataset.orderSvc);
+            navigateTo('pricing');
+            if (svc) {
+              document.getElementById('order-service-select').value = svc.title;
+            }
+            document.getElementById('order-booking-section').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      function openServiceModal(svcId) {
+        const svc = appData.services.find((s) => s.id === svcId);
+        if (!svc) return;
+        activeModalService = svc;
+        document.getElementById('svc-modal-img').src = svc.image;
+        document.getElementById('svc-modal-img').alt = svc.title;
+        document.getElementById('svc-modal-delivery').textContent = `Est. Timeline: ${svc.delivery}`;
+        document.getElementById('svc-modal-title').textContent = svc.title;
+        document.getElementById('svc-modal-price').textContent = `$${svc.price}`;
+        document.getElementById('svc-modal-desc').textContent = svc.desc;
+        document.getElementById('svc-modal-faq').textContent = svc.faq;
+        document.getElementById('svc-modal-benefits').innerHTML = svc.benefits
+          .map((b) => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#19C5B5]"></span><span>${escapeHtml(b)}</span></li>`)
+          .join('');
+        document.getElementById('service-detail-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      document.getElementById('close-svc-modal').addEventListener('click', () => {
+        document.getElementById('service-detail-modal').classList.add('hidden');
+      });
+
+      document.getElementById('svc-modal-order-btn').addEventListener('click', () => {
+        document.getElementById('service-detail-modal').classList.add('hidden');
+        navigateTo('pricing');
+        if (activeModalService) {
+          document.getElementById('order-service-select').value = activeModalService.title;
+        }
+        document.getElementById('order-booking-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('svc-modal-save-btn').addEventListener('click', () => {
+        if (!activeModalService) return;
+        if (!appData.savedServiceIds.includes(activeModalService.id)) {
+          appData.savedServiceIds.push(activeModalService.id);
+          saveAppData();
+          showToast(`Saved "${activeModalService.title}" to your Client Portal`, 'teal');
+        } else {
+          showToast('Service is already in your saved list');
+        }
+      });
+
+      document.getElementById('service-search-input').addEventListener('input', renderServicesViews);
+
+      // Portfolio Rendering & Filtering
+      let activePortfolioCat = 'ALL';
+
+      function renderPortfolio() {
+        const filtered =
+          activePortfolioCat === 'ALL'
+            ? PORTFOLIO_PROJECTS
+            : PORTFOLIO_PROJECTS.filter((p) => p.category === activePortfolioCat);
+
+        const cardTpl = (p) => `
+          <article class="nx-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-[#0B1220] overflow-hidden">
+                <img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0B1220]/85 text-[#4F7CFF] font-mono text-[10px] uppercase">${escapeHtml(p.industry)}</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display font-bold text-lg">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-nx-muted mt-2 leading-relaxed">${escapeHtml(p.desc)}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" data-open-port="${p.id}" class="w-full py-2.5 rounded-xl border border-nx-border hover:border-[#19C5B5] text-xs font-semibold transition-colors">
+                Inspect Case Study
+              </button>
+            </div>
+          </article>`;
+
+        document.getElementById('home-portfolio-grid').innerHTML = PORTFOLIO_PROJECTS.slice(0, 3).map(cardTpl).join('');
+        document.getElementById('portfolio-gallery-grid').innerHTML = filtered.map(cardTpl).join('');
+
+        document.querySelectorAll('[data-open-port]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const proj = PORTFOLIO_PROJECTS.find((x) => x.id === btn.dataset.openPort);
+            if (!proj) return;
+            document.getElementById('port-modal-img').src = proj.image;
+            document.getElementById('port-modal-industry').textContent = proj.industry;
+            document.getElementById('port-modal-title').textContent = proj.title;
+            document.getElementById('port-modal-desc').textContent = proj.desc;
+            document.getElementById('port-modal-services').textContent = proj.services;
+            document.getElementById('port-modal-notes').textContent = proj.notes;
+            document.getElementById('portfolio-detail-modal').classList.remove('hidden');
+          });
+        });
+      }
+
+      document.querySelectorAll('.pcat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pcat-btn').forEach((b) => {
+            b.classList.remove('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+            b.classList.add('border', 'border-nx-border', 'bg-nx-surface');
+          });
+          btn.classList.add('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+          btn.classList.remove('border', 'border-nx-border', 'bg-nx-surface');
+          activePortfolioCat = btn.dataset.pcat;
+          renderPortfolio();
+        });
+      });
+
+      document.getElementById('close-port-modal').addEventListener('click', () => {
+        document.getElementById('portfolio-detail-modal').classList.add('hidden');
+      });
+
+      document.getElementById('port-modal-cta').addEventListener('click', () => {
+        document.getElementById('portfolio-detail-modal').classList.add('hidden');
+        navigateTo('pricing');
+      });
+
+      // Pricing Plans Rendering (Configurable Sample Prices)
+      function renderPricingCards() {
+        const editable = document.getElementById('toggle-editable-prices')?.checked || false;
+        const plans = [
+          {
+            key: 'basic',
+            name: 'Basic',
+            badge: 'Essential Launch',
+            price: appData.pricing.basic,
+            featured: false,
+            features: ['Essential service scope', 'Responsive mobile-ready layout', 'Standard email support', '14-day post-launch warranty'],
+          },
+          {
+            key: 'pro',
+            name: 'Professional',
+            badge: 'Most Popular',
+            price: appData.pricing.pro,
+            featured: true,
+            features: ['Advanced multi-page / custom architecture', 'Priority project manager & Slack/WhatsApp', 'Technical SEO & analytics integration', '30-day optimization & support'],
+          },
+          {
+            key: 'enterprise',
+            name: 'Enterprise',
+            badge: 'Custom Scale',
+            price: appData.pricing.enterprise,
+            featured: false,
+            features: ['Bespoke full-stack & API integrations', 'Dedicated engineering & design pod', 'Custom SLA & security compliance', 'Quarterly growth advisory'],
+          },
+        ];
+
+        const html = plans
+          .map(
+            (p) => `
+          <div class="nx-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between ${p.featured ? 'ring-2 ring-[#4F7CFF]' : ''}">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-xl">${p.name}</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase ${p.featured ? 'bg-[#4F7CFF] text-white' : 'bg-[#19C5B5]/15 text-[#19C5B5]'}">${p.badge}</span>
+              </div>
+              <div class="mt-5 flex items-baseline gap-2">
+                ${
+                  editable
+                    ? `<span class="text-sm font-mono">$</span><input type="number" data-edit-plan="${p.key}" value="${p.price}" class="w-28 px-2.5 py-1 rounded-lg border border-[#4F7CFF] bg-nx-bg font-display font-extrabold text-2xl" />`
+                    : `<span class="font-display font-extrabold text-3xl sm:text-4xl">$${p.price}</span>`
+                }
+                <span class="text-xs text-nx-muted">sample starting rate</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 text-xs text-nx-muted">
+                ${p.features.map((f) => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#19C5B5] shrink-0"></i><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" data-select-pkg="${p.name}" class="mt-8 w-full py-3 rounded-xl ${p.featured ? 'bg-[#4F7CFF] text-white' : 'border border-nx-border hover:border-[#4F7CFF]'} font-semibold text-xs transition-colors">
+              Select ${p.name} Plan
+            </button>
+          </div>`
+          )
+          .join('');
+
+        document.getElementById('home-pricing-preview').innerHTML = html;
+        document.getElementById('pricing-tiers-container').innerHTML = html;
+
+        document.querySelectorAll('[data-edit-plan]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const val = Math.max(50, Number(e.target.value) || 100);
+            appData.pricing[e.target.dataset.editPlan] = val;
+            saveAppData();
+            renderPricingCards();
+            showToast('Updated configurable sample pricing');
+          });
+        });
+
+        document.querySelectorAll('[data-select-pkg]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            navigateTo('pricing');
+            document.getElementById('order-package-select').value = btn.dataset.selectPkg;
+            document.getElementById('order-booking-section').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        lucide.createIcons();
+      }
+
+      document.getElementById('toggle-editable-prices').addEventListener('change', renderPricingCards);
+
+      // FAQ Accordion
+      function renderFaq() {
+        const container = document.getElementById('home-faq-list');
+        container.innerHTML = FAQ_DATA.map(
+          (item, idx) => `
+          <div class="nx-card rounded-2xl overflow-hidden">
+            <button type="button" data-faq-idx="${idx}" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm">
+              <span>${escapeHtml(item.q)}</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-[#4F7CFF] shrink-0 transition-transform"></i>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs text-nx-muted leading-relaxed border-t border-nx-border pt-3">
+              ${escapeHtml(item.a)}
+            </div>
+          </div>`
+        ).join('');
+
+        container.querySelectorAll('.faq-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const panel = btn.nextElementSibling;
+            panel.classList.toggle('hidden');
+          });
+        });
+      }
+
+      // ===================================================================
+      // 6. SERVICE ORDER SYSTEM & ONLINE CONSULTATION BOOKING
+      // ===================================================================
+      const bookingDateInput = document.getElementById('booking-date');
+      const todayIso = new Date().toISOString().split('T')[0];
+      bookingDateInput.min = todayIso;
+      bookingDateInput.value = todayIso;
+
+      document.getElementById('service-order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const service = document.getElementById('order-service-select').value;
+        const pkg = document.getElementById('order-package-select').value;
+        const name = document.getElementById('order-client-name').value.trim();
+        const email = document.getElementById('order-client-email').value.trim();
+        const phone = document.getElementById('order-client-phone').value.trim();
+        const requirements = document.getElementById('order-requirements').value.trim();
+        const fileInput = document.getElementById('order-attachment');
+        const attachmentName = fileInput.files?.[0]?.name || 'None attached';
+
+        if (!name || !email.includes('@') || !phone || !requirements) {
+          showToast('Please complete all required order fields with a valid email.', 'error');
+          return;
+        }
+
+        const refCode = `NX-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const newOrder = {
+          ref: refCode,
+          service,
+          pkg,
+          name,
+          email,
+          phone,
+          requirements,
+          attachmentName,
+          status: 'Pending Review',
+          createdAt: new Date().toLocaleDateString(),
+        };
+
+        appData.orders.unshift(newOrder);
+        saveAppData();
+
+        document.getElementById('order-ref-code').textContent = refCode;
+        document.getElementById('order-confirmation-box').classList.remove('hidden');
+        e.target.reset();
+        showToast(`Order ${refCode} saved to session`);
+      });
+
+      function renderBookingsStatus() {
+        const list = document.getElementById('booking-status-list');
+        document.getElementById('booking-count-badge').textContent = `${appData.bookings.length} Active`;
+        if (!appData.bookings.length) {
+          list.innerHTML = `<p class="text-nx-muted">No consultation slots booked yet in this session.</p>`;
+          return;
+        }
+        list.innerHTML = appData.bookings
+          .map(
+            (b) => `
+          <div class="p-2.5 rounded-xl bg-nx-bg border border-nx-border flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold">${escapeHtml(b.service)}</div>
+              <div class="text-nx-muted">${escapeHtml(b.date)} at ${escapeHtml(b.time)} • ${escapeHtml(b.name)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-[#19C5B5]/15 text-[#19C5B5] font-mono text-[10px]">CONFIRMED</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      document.getElementById('booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const service = document.getElementById('booking-service').value;
+        const date = document.getElementById('booking-date').value;
+        const time = document.getElementById('booking-time').value;
+        const name = document.getElementById('booking-name').value.trim();
+        const email = document.getElementById('booking-email').value.trim();
+
+        if (!date || date < todayIso) {
+          showToast('Please choose today or a future date.', 'error');
+          return;
+        }
+        if (!name || !email.includes('@')) {
+          showToast('Please enter your name and valid email address.', 'error');
+          return;
+        }
+
+        const duplicate = appData.bookings.some((b) => b.date === date && b.time === time);
+        if (duplicate) {
+          showToast(`Slot ${date} at ${time} is already reserved. Pick another time.`, 'error');
+          return;
+        }
+
+        appData.bookings.unshift({
+          id: `BK-${Date.now()}`,
+          service,
+          date,
+          time,
+          name,
+          email,
+          status: 'Confirmed',
+        });
+        saveAppData();
+        renderBookingsStatus();
+        e.target.reset();
+        bookingDateInput.value = todayIso;
+        showToast(`Consultation confirmed for ${date} at ${time}`, 'teal');
+      });
+
+      // Contact Form
+      document.getElementById('contact-inquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !email.includes('@') || !subject || !message) {
+          showToast('Please fill in all contact inquiry fields.', 'error');
+          return;
+        }
+        e.target.reset();
+        showToast('Inquiry validated and logged in session. Connect email/REST endpoint for live dispatch.', 'teal');
+      });
+
+      // ===================================================================
+      // 7. CUSTOMER PORTAL & PROTECTED ADMIN DASHBOARD
+      // ===================================================================
+      document.getElementById('tab-login-btn').addEventListener('click', () => {
+        document.getElementById('customer-login-form').classList.remove('hidden');
+        document.getElementById('customer-register-form').classList.add('hidden');
+        document.getElementById('tab-login-btn').classList.add('bg-[#4F7CFF]', 'text-white');
+        document.getElementById('tab-register-btn').classList.remove('bg-[#4F7CFF]', 'text-white');
+      });
+
+      document.getElementById('tab-register-btn').addEventListener('click', () => {
+        document.getElementById('customer-register-form').classList.remove('hidden');
+        document.getElementById('customer-login-form').classList.add('hidden');
+        document.getElementById('tab-register-btn').classList.add('bg-[#4F7CFF]', 'text-white');
+        document.getElementById('tab-login-btn').classList.remove('bg-[#4F7CFF]', 'text-white');
+      });
+
+      document.getElementById('demo-client-fill-btn').addEventListener('click', () => {
+        document.getElementById('login-email').value = 'alex.morgan@company.example';
+        document.getElementById('login-password').value = 'DemoClient2026';
+      });
+
+      document.getElementById('forgot-password-btn').addEventListener('click', () => {
+        showToast('Password reset link simulation triggered for registered email.');
+      });
+
+      document.getElementById('customer-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        appData.currentUser = {
+          name: email.split('@')[0].replace('.', ' ').toUpperCase(),
+          email,
+        };
+        saveAppData();
+        renderCustomerPortal();
+        showToast('Signed in to Client Portal');
+      });
+
+      document.getElementById('customer-register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        appData.currentUser = { name, email };
+        saveAppData();
+        renderCustomerPortal();
+        showToast('Client account created');
+      });
+
+      document.getElementById('customer-logout-btn').addEventListener('click', () => {
+        appData.currentUser = null;
+        saveAppData();
+        renderCustomerPortal();
+        showToast('Signed out of Client Portal');
+      });
+
+      function renderCustomerPortal() {
+        const authBox = document.getElementById('customer-auth-wrapper');
+        const dashBox = document.getElementById('customer-portal-dashboard');
+        const headerLabel = document.getElementById('header-account-label');
+
+        if (!appData.currentUser) {
+          authBox.classList.remove('hidden');
+          dashBox.classList.add('hidden');
+          headerLabel.textContent = 'Login';
+          return;
+        }
+
+        authBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+        headerLabel.textContent = 'Portal';
+
+        document.getElementById('portal-user-name').textContent = appData.currentUser.name;
+        document.getElementById('portal-user-email').textContent = appData.currentUser.email;
+
+        const userOrders = appData.orders.filter(
+          (o) => o.email.toLowerCase() === appData.currentUser.email.toLowerCase() || appData.currentUser.email.includes('alex.morgan')
+        );
+        document.getElementById('portal-orders-list').innerHTML = userOrders.length
+          ? userOrders
+              .map(
+                (o) => `
+              <div class="p-3 rounded-xl bg-nx-bg border border-nx-border">
+                <div class="flex justify-between font-mono text-[11px]">
+                  <span class="text-[#4F7CFF] font-bold">${escapeHtml(o.ref)}</span>
+                  <span class="text-[#19C5B5]">${escapeHtml(o.status)}</span>
+                </div>
+                <div class="font-semibold mt-1">${escapeHtml(o.service)} (${escapeHtml(o.pkg)})</div>
+              </div>`
+              )
+              .join('')
+          : `<p class="text-nx-muted">No orders yet. Submit a service order to track it here.</p>`;
+
+        const userBookings = appData.bookings;
+        document.getElementById('portal-bookings-list').innerHTML = userBookings.length
+          ? userBookings
+              .map(
+                (b) => `
+              <div class="p-3 rounded-xl bg-nx-bg border border-nx-border">
+                <div class="font-semibold">${escapeHtml(b.service)}</div>
+                <div class="text-nx-muted mt-0.5">${escapeHtml(b.date)} • ${escapeHtml(b.time)}</div>
+              </div>`
+              )
+              .join('')
+          : `<p class="text-nx-muted">No consultation bookings scheduled.</p>`;
+
+        document.getElementById('portal-saved-services').innerHTML = appData.savedServiceIds
+          .map((id) => {
+            const s = appData.services.find((x) => x.id === id);
+            return s
+              ? `<div class="p-2.5 rounded-xl bg-nx-bg border border-nx-border flex items-center justify-between">
+                  <span class="font-medium">${escapeHtml(s.title)}</span>
+                  <span class="font-mono text-[#4F7CFF]">$${s.price}</span>
+                </div>`
+              : '';
+          })
+          .join('');
+      }
+
+      // Admin Dashboard Logic
+      document.getElementById('admin-demo-fill-btn').addEventListener('click', () => {
+        document.getElementById('admin-email-input').value = 'admin@nexorabusiness.example';
+        document.getElementById('admin-pass-input').value = 'NEXORA-ADMIN-2026';
+      });
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        appData.isAdminAuthorized = true;
+        saveAppData();
+        renderAdminDashboard();
+        showToast('Administrator Console Unlocked', 'teal');
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        appData.isAdminAuthorized = false;
+        saveAppData();
+        renderAdminDashboard();
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+            b.classList.remove('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+            b.classList.add('border', 'border-nx-border', 'bg-nx-surface');
+          });
+          btn.classList.add('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+          btn.classList.remove('border', 'border-nx-border', 'bg-nx-surface');
+
+          document.querySelectorAll('.admin-pane').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`admin-pane-${btn.dataset.atab}`).classList.remove('hidden');
+        });
+      });
+
+      function renderAdminDashboard() {
+        const gate = document.getElementById('admin-auth-gate');
+        const ws = document.getElementById('admin-workspace');
+        if (!appData.isAdminAuthorized) {
+          gate.classList.remove('hidden');
+          ws.classList.add('hidden');
+          return;
+        }
+        gate.classList.add('hidden');
+        ws.classList.remove('hidden');
+
+        document.getElementById('admin-stat-orders').textContent = appData.orders.length;
+        document.getElementById('admin-stat-bookings').textContent = appData.bookings.length;
+        document.getElementById('admin-stat-services').textContent = appData.services.length;
+
+        const ordersEl = document.getElementById('admin-orders-table');
+        ordersEl.innerHTML = appData.orders.length
+          ? appData.orders
+              .map(
+                (o, idx) => `
+              <div class="p-3.5 rounded-2xl bg-nx-bg border border-nx-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono font-bold text-[#4F7CFF]">${escapeHtml(o.ref)}</span>
+                  <select data-order-status="${idx}" class="px-2 py-1 rounded-lg border border-nx-border bg-nx-surface text-[11px]">
+                    <option ${o.status === 'Pending Review' ? 'selected' : ''}>Pending Review</option>
+                    <option ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                  </select>
+                </div>
+                <div class="font-semibold">${escapeHtml(o.service)} — ${escapeHtml(o.pkg)}</div>
+                <div class="text-nx-muted">${escapeHtml(o.name)} (${escapeHtml(o.email)})</div>
+              </div>`
+              )
+              .join('')
+          : `<p class="text-nx-muted">No customer orders submitted yet.</p>`;
+
+        ordersEl.querySelectorAll('[data-order-status]').forEach((sel) => {
+          sel.addEventListener('change', (e) => {
+            appData.orders[Number(e.target.dataset.orderStatus)].status = e.target.value;
+            saveAppData();
+            showToast('Order status updated');
+          });
+        });
+
+        const bookingsEl = document.getElementById('admin-bookings-table');
+        bookingsEl.innerHTML = appData.bookings.length
+          ? appData.bookings
+              .map(
+                (b, idx) => `
+              <div class="p-3.5 rounded-2xl bg-nx-bg border border-nx-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold">${escapeHtml(b.service)}</div>
+                  <div class="text-nx-muted">${escapeHtml(b.date)} at ${escapeHtml(b.time)} • ${escapeHtml(b.name)}</div>
+                </div>
+                <button type="button" data-del-booking="${idx}" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-[11px]">Cancel</button>
+              </div>`
+              )
+              .join('')
+          : `<p class="text-nx-muted">No active consultation bookings.</p>`;
+
+        bookingsEl.querySelectorAll('[data-del-booking]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appData.bookings.splice(Number(btn.dataset.delBooking), 1);
+            saveAppData();
+            renderBookingsStatus();
+            renderAdminDashboard();
+            showToast('Booking removed');
+          });
+        });
+
+        const svcListEl = document.getElementById('admin-services-list');
+        svcListEl.innerHTML = appData.services
+          .map(
+            (s, idx) => `
+          <div class="p-3 rounded-xl bg-nx-bg border border-nx-border flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold">${escapeHtml(s.title)}</div>
+              <div class="text-nx-muted">Sample Price: $${s.price} • ${escapeHtml(s.delivery)}</div>
+            </div>
+            <button type="button" data-del-svc="${idx}" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-[11px]">Delete</button>
+          </div>`
+          )
+          .join('');
+
+        svcListEl.querySelectorAll('[data-del-svc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (appData.services.length <= 1) return;
+            appData.services.splice(Number(btn.dataset.delSvc), 1);
+            saveAppData();
+            renderServicesViews();
+            renderAdminDashboard();
+            showToast('Service removed from catalog');
+          });
+        });
+      }
+
+      document.getElementById('admin-add-service-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-svc-title').value.trim();
+        const price = Number(document.getElementById('new-svc-price').value) || 500;
+        const delivery = document.getElementById('new-svc-delivery').value.trim();
+        const desc = document.getElementById('new-svc-desc').value.trim();
+
+        appData.services.push({
+          id: `svc_${Date.now()}`,
+          title,
+          price,
+          delivery,
+          image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+          desc,
+          benefits: ['Dedicated Specialist Delivery', 'Transparent Milestones', 'Quality Assurance Review', 'Full Documentation'],
+          faq: 'Custom service package configured via NEXORA Admin Console.',
+        });
+        saveAppData();
+        renderServicesViews();
+        renderAdminDashboard();
+        e.target.reset();
+        showToast(`Added "${title}" to catalog`, 'teal');
+      });
+
+      document.getElementById('copy-arch-btn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = document.getElementById('arch-code-block').textContent;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast('Copied Node.js & Multi-File Blueprint');
+      });
+
+      // Legal Modals
+      const legalModal = document.getElementById('legal-modal');
+      document.getElementById('open-privacy-modal').addEventListener('click', () => {
+        document.getElementById('legal-modal-title').textContent = 'Privacy Policy';
+        document.getElementById('legal-modal-body').innerHTML = `
+          <p><strong>1. Data Minimization:</strong> NEXORA BUSINESS collects contact and project details solely to respond to service orders, consultation requests, and client portal sessions.</p>
+          <p><strong>2. Local Session Storage:</strong> In this browser evaluation environment, orders and bookings are stored locally in your browser via localStorage. Connect a secure HTTPS backend before handling sensitive production data.</p>`;
+        legalModal.classList.remove('hidden');
+      });
+
+      document.getElementById('open-terms-modal').addEventListener('click', () => {
+        document.getElementById('legal-modal-title').textContent = 'Terms of Service';
+        document.getElementById('legal-modal-body').innerHTML = `
+          <p><strong>1. Scope & Proposals:</strong> Sample starting prices displayed on NEXORA BUSINESS represent baseline estimates. Final project deliverables, timelines, and fees are governed by a mutually signed Statement of Work.</p>
+          <p><strong>2. Intellectual Property:</strong> Upon full settlement of project milestones, clients receive full ownership of custom deliverables.</p>`;
+        legalModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-legal-modal').addEventListener('click', () => {
+        legalModal.classList.add('hidden');
+      });
+
+      // ===================================================================
+      // INITIALIZE PLATFORM ON WINDOW LOAD
+      // ===================================================================
+      window.addEventListener('load', () => {
+        lucide.createIcons();
+        renderServicesViews();
+        renderPortfolio();
+        renderPricingCards();
+        renderFaq();
+        renderBookingsStatus();
+        renderCustomerPortal();
+        renderAdminDashboard();
+      });
+    })();
+  </script>
+</body>
+</html>
